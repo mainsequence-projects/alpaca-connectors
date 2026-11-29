@@ -165,6 +165,62 @@ def test_a_hosted_caller_passes_its_trace_to_the_markets_api(hosted_caller, mark
         assert_in_the_callers_trace(request)
 
 
+def test_work_after_the_response_stays_in_the_requests_trace(api_client) -> None:
+    """An asset registration runs as a background task, after the 202, still in its request."""
+    from datetime import UTC, datetime
+    from types import SimpleNamespace
+
+    from opentelemetry import trace
+
+    from alpaca_connectors.operations.asset_registration import registration_steps
+
+    def create_operation(*, action, request, owner_uid):
+        now = datetime.now(UTC)
+        return SimpleNamespace(
+            uid=str(uuid.uuid4()),
+            owner_uid=owner_uid,
+            action=action,
+            status="queued",
+            current_step=None,
+            steps=registration_steps(action),
+            request=request,
+            result=None,
+            error=None,
+            created_at=now,
+            started_at=None,
+            updated_at=now,
+            completed_at=None,
+        )
+
+    ran: list[tuple[str, object]] = []
+
+    def run_operation(*args, **kwargs) -> None:
+        span = trace.get_current_span().get_span_context()
+        ran.append(
+            (format(span.trace_id, "032x"), baggage.get_baggage("mainsequence.advisor.person"))
+        )
+
+    with (
+        patch(
+            "alpaca_connectors.api.app.services.assets.create_asset_registration_operation",
+            side_effect=create_operation,
+        ),
+        patch("alpaca_connectors.api.app.routers.assets.require_named_account_access"),
+        patch(
+            "alpaca_connectors.api.app.routers.assets.run_asset_registration_operation",
+            side_effect=run_operation,
+        ),
+    ):
+        response = api_client.post(
+            "/v1/assets/registration/operations",
+            json={"action": "plan", "request": {"account_uid": "account-uid", "symbols": ["AAPL"]}},
+            headers=TRACE_HEADERS,
+        )
+
+    assert response.status_code == 202
+    assert ran == [(TRACE_ID, "p-17")]
+
+
 @pytest.fixture
 def callers_context() -> Iterator[None]:
     """The context the request identity attaches for ``TRACE_HEADERS``, outside a request."""
