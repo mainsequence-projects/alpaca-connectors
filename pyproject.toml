@@ -13,7 +13,7 @@ dependencies = [
     # Keep compatible ranges here and let uv.lock capture the reproducible environment.
     "ms-markets>=6.4.1",
     "mainsequence[mcp]>=9.0.47,<10",
-    "mainsequence-metatable>=0.1.88,<0.2",
+    "mainsequence-metatable>=0.1.90,<0.2",
     # 0.45.0 is the first release whose asset model knows the TXSE exchange.
     "alpaca-py>=0.45.0",
     "mkdocs>=1.6.1",

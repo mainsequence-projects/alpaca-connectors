@@ -374,8 +374,8 @@ connection before relying on it.
 
 ## Current local compatibility review
 
-On 2026-11-28 the installed and locked versions are Main Sequence **9.0.47**, TAU **3.0.7**,
-MetaTables (`mainsequence-metatable`) **0.1.88** and ms-markets **6.4.1**. The entries below
+On 2026-11-29 the installed and locked versions are Main Sequence **9.0.47**, TAU **3.0.7**,
+MetaTables (`mainsequence-metatable`) **0.1.90** and ms-markets **6.4.1**. The entries below
 record how each range got there.
 
 - Since 2026-10-15 the platform's caller assertions carry only the caller's identity (`sub` and
@@ -509,9 +509,20 @@ record how each range got there.
   - the relayed model call recorded real usage (1,971 tokens in, 88 out);
   - the Agent listed the Alpaca tools and called `alpaca_project_state`;
   - it replied `relay-ok 0 accounts`, ending with `stop`.
+- On 2026-11-29 MetaTables moved to `>=0.1.90`:
+  - 0.1.89 ends a stopped run's update and reports it: the runner turns SIGTERM into `SystemExit`
+    for the run's time. Before, a cancelled, timed-out or evicted Job run left its updater held,
+    and every later run waited 30 minutes and failed. This application's launchers install no
+    signal handler of their own.
+  - 0.1.89 also returns span fields on run log rows, and `access_required` for a Job run the
+    MetaTables API may not read. The latter is
+    [issue #57](https://github.com/mainsequence-projects/alpaca-connectors/issues/57): this branch
+    gives the MetaTables API no policy.
+  - 0.1.90 changes the migrations skill and the docs only.
+  - ms-markets stays at 6.4.1, the latest release.
 
 `pyproject.toml` keeps non-exact compatibility ranges (`mainsequence[mcp]>=9.0.47,<10`,
-`mainsequence-metatable>=0.1.88,<0.2`, `ms-tau-sdk>=3.0.7,<4`, and `ms-markets>=6.4.1` with no
+`mainsequence-metatable>=0.1.90,<0.2`, `ms-tau-sdk>=3.0.7,<4`, and `ms-markets>=6.4.1` with no
 upper bound since [ADR 0031](adrs/0031_markets_series_are_published_not_shared.md)), while
 `uv.lock` and the exported `requirements.txt` record the resolution. On 2026-10-14 Main Sequence
 had moved from 9.0.23 to 9.0.24, which stopped scaffolding `AGENTS.md` and ships its guidance in
@@ -555,7 +566,7 @@ ms-markets 2.2.10 bundle was left unchanged. The `ms_tau_sdk` bundle was synced 
 2.0.26 on 2026-10-25. On 2026-11-27 every bundle was refreshed again: Main Sequence 9.0.43,
 TAU 3.0.5 (`ms-tau skills sync`), MetaTables 0.1.87, ms-markets 6.3.1 and the platform skills.
 On 2026-11-28 the Main Sequence 9.0.47, TAU 3.0.7 and MetaTables 0.1.88 bundles were refreshed,
-then the ms-markets bundle from 6.4.1 and the platform skills, which had not changed. Each bundle's `PINNED_FROM.txt` records its matching version. The
+then the ms-markets bundle from 6.4.1 and the platform skills, which had not changed. On 2026-11-29 the MetaTables bundle was refreshed from 0.1.90. Each bundle's `PINNED_FROM.txt` records its matching version. The
 repository-owned business skills remain single-copy. On 2026-10-14 `AGENTS.md` lost the retired SDK
 block and was cut to its developer rules, the operator manual moved to the
 [operator guide](operations/operator-guide.md), and `.tau/SYSTEM.md` became the runtime prompt.

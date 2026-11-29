@@ -169,7 +169,7 @@ mainsequence==9.0.47
     #   alpaca-connectors
     #   mainsequence-metatable
     #   ms-markets
-mainsequence-metatable==0.1.88
+mainsequence-metatable==0.1.90
     # via
     #   alpaca-connectors
     #   ms-markets
