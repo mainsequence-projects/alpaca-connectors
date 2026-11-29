@@ -55,7 +55,7 @@ requires-dist = [
     { name = "mainsequence-metatable", specifier = ">=0.1.90,<0.2" },
     { name = "mkdocs", specifier = ">=1.6.1" },
     { name = "mkdocs-material", specifier = ">=9.7.6" },
-    { name = "ms-markets", specifier = ">=6.4.1" },
+    { name = "ms-markets", specifier = ">=6.4.2" },
     { name = "ms-tau-sdk", specifier = ">=3.0.7,<4" },
     { name = "uvicorn", specifier = ">=0.52.4,<0.53" },
 ]
@@ -1061,7 +1061,7 @@ wheels = [
 
 [[package]]
 name = "ms-markets"
-version = "6.4.1"
+version = "6.4.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "alembic" },
@@ -1082,9 +1082,9 @@ dependencies = [
     { name = "sqlalchemy" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b2/56/f2aabcdb64129210f4350477ddb5810af8a85b167f789045144ce0a4221e/ms_markets-6.4.1.tar.gz", hash = "sha256:0c70dec576f0d9c498ac76a84cc89e214dd2b5c50ae12e574cd2312569b84ae9", size = 3337245, upload-time = "2026-11-28T10:07:04.837Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b5/99/587093c287af22138a79df99e674f7a74bc5b0993e043b52fe71b3f56939/ms_markets-6.4.2.tar.gz", hash = "sha256:83681ba61e56187f88ab88bf3f54af7c9ba3471a47be8d21f28fd732962ec008", size = 3338268, upload-time = "2026-11-29T22:20:35.078Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/36/74/aaead131bcf6537d9b9139abbbb124424139990ad9aa0ef8826a2996f6cf/ms_markets-6.4.1-py3-none-any.whl", hash = "sha256:1812c943c83d7e5e8e0951fd31c97d6e437c0fd7f8ca07513681a23e3d427694", size = 1059259, upload-time = "2026-11-28T10:07:02.992Z" },
+    { url = "https://files.pythonhosted.org/packages/62/af/61126dd841a1e71e9c858ff61b641d9b7bc245d73eb23510cf820f220853/ms_markets-6.4.2-py3-none-any.whl", hash = "sha256:d612717d3f6444b70f186f964eca3d7314f3ee42402c798aa7721bff5bfc4e95", size = 1059547, upload-time = "2026-11-29T22:20:33.158Z" },
 ]
 
 [[package]]
