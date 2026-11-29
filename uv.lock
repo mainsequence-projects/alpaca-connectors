@@ -52,10 +52,10 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.135.3" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "mainsequence", extras = ["mcp"], specifier = ">=9.0.47,<10" },
-    { name = "mainsequence-metatable", specifier = ">=0.1.88,<0.2" },
+    { name = "mainsequence-metatable", specifier = ">=0.1.90,<0.2" },
     { name = "mkdocs", specifier = ">=1.6.1" },
     { name = "mkdocs-material", specifier = ">=9.7.6" },
-    { name = "ms-markets", specifier = ">=6.4.1" },
+    { name = "ms-markets", specifier = ">=6.4.2" },
     { name = "ms-tau-sdk", specifier = ">=3.0.7,<4" },
     { name = "uvicorn", specifier = ">=0.52.4,<0.53" },
 ]
@@ -776,7 +776,7 @@ mcp = [
 
 [[package]]
 name = "mainsequence-metatable"
-version = "0.1.88"
+version = "0.1.90"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "alembic" },
@@ -809,9 +809,9 @@ dependencies = [
     { name = "urllib3" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/07/aa/52b1e023f825ee56a57eb3f4e6d15ca49d6a04f14ede1cbaf3b0e44c528b/mainsequence_metatable-0.1.88.tar.gz", hash = "sha256:696ce0bbe8b15acea76368adf8f659445e5516a1a859e36829fad51b8124275a", size = 1600994, upload-time = "2026-11-28T09:35:09.946Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8d/de/3f13eec2230874ae7fb2ddc71c431aa655473e48d4b4e8c4e9942a25d5c5/mainsequence_metatable-0.1.90.tar.gz", hash = "sha256:3ac1f21637b78f9961eb16e2d669d3923ed894f1326b05dc604291af9a4470c7", size = 1609459, upload-time = "2026-11-29T21:59:07.809Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/32/ce/b096411d9b6c8b14fb1a852287f4abf8c622dd230e4ca82b4ac66e5bf873/mainsequence_metatable-0.1.88-py3-none-any.whl", hash = "sha256:59cd04eac0e86f8bb1604d090e915f9b15a4b16283a6ce9c23aa82102a8130b0", size = 785806, upload-time = "2026-11-28T09:35:08.327Z" },
+    { url = "https://files.pythonhosted.org/packages/01/e9/9546023c56c1c6323ea0319cdf4a57f4b50b4506bb99fe85f8c7660ac363/mainsequence_metatable-0.1.90-py3-none-any.whl", hash = "sha256:6ff948eb6cb999b4cc4b4f52c13de4b5c4c80a8e540b24cb9eee0482a2bcd982", size = 788808, upload-time = "2026-11-29T21:59:06.109Z" },
 ]
 
 [[package]]
@@ -1061,7 +1061,7 @@ wheels = [
 
 [[package]]
 name = "ms-markets"
-version = "6.4.1"
+version = "6.4.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "alembic" },
@@ -1082,9 +1082,9 @@ dependencies = [
     { name = "sqlalchemy" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b2/56/f2aabcdb64129210f4350477ddb5810af8a85b167f789045144ce0a4221e/ms_markets-6.4.1.tar.gz", hash = "sha256:0c70dec576f0d9c498ac76a84cc89e214dd2b5c50ae12e574cd2312569b84ae9", size = 3337245, upload-time = "2026-11-28T10:07:04.837Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b5/99/587093c287af22138a79df99e674f7a74bc5b0993e043b52fe71b3f56939/ms_markets-6.4.2.tar.gz", hash = "sha256:83681ba61e56187f88ab88bf3f54af7c9ba3471a47be8d21f28fd732962ec008", size = 3338268, upload-time = "2026-11-29T22:20:35.078Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/36/74/aaead131bcf6537d9b9139abbbb124424139990ad9aa0ef8826a2996f6cf/ms_markets-6.4.1-py3-none-any.whl", hash = "sha256:1812c943c83d7e5e8e0951fd31c97d6e437c0fd7f8ca07513681a23e3d427694", size = 1059259, upload-time = "2026-11-28T10:07:02.992Z" },
+    { url = "https://files.pythonhosted.org/packages/62/af/61126dd841a1e71e9c858ff61b641d9b7bc245d73eb23510cf820f220853/ms_markets-6.4.2-py3-none-any.whl", hash = "sha256:d612717d3f6444b70f186f964eca3d7314f3ee42402c798aa7721bff5bfc4e95", size = 1059547, upload-time = "2026-11-29T22:20:33.158Z" },
 ]
 
 [[package]]
