@@ -808,12 +808,27 @@ What the application must keep is the context on every thread that does a reques
 - **Calls made together** (`markets_api.all_together`, `read_alpaca_asset_records`) run each call in
   `contextvars.copy_context()`, so they also keep the caller's deadline and their log lines keep
   the trace.
+- **Background tasks**, such as an asset registration after its `202`, run inside the request's
+  call, so they keep its trace and baggage.
 - **Jobs.** A Job run continues the trace in its `TRACEPARENT` and `BAGGAGE`, which the SDK attaches
-  when `mainsequence` is imported.
+  when `mainsequence` is imported. The platform sets them on a run the API starts (`run_job`) only
+  when the request carried `mainsequence.` baggage (tdag-django ADR-0057, decision 3); without
+  baggage the run starts its own trace, whatever the `traceparent`.
 
 `tests/test_trace_context.py` sends a request with both headers, as a local and as a hosted caller,
 over REST and over MCP. It checks that the Markets call ms-markets' own client sends is a child span
-of that trace with that baggage, including calls made together.
+of that trace with that baggage, including calls made together. It also checks a background task.
+
+Production showed the same on 2026-11-28, after `e91f413`. A traced `GET /v1/assets/{uid}` and a
+traced `GET /v1/assets?limit=1` each formed one trace, each hop's span the parent of the next:
+
+1. the gateway, then the API's request;
+2. the API's Markets and MetaTables calls;
+3. the Markets API's request and its own MetaTables calls;
+4. the MetaTables API's requests.
+
+The platform's log search returns no baggage field, so baggage was checked in tests only. The
+launcher logs the API's MCP requests with route `__unmatched__`, not `/mcp`.
 
 ## Deployment
 

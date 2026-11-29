@@ -146,6 +146,22 @@ application call, and since 2.0.30 it names the turn's session in
 - Since TAU 3.0.4 the Agent's request, turn and each tool call are spans of the caller's trace, so
   the API's log lines for a tool call share the Agent's trace id (Main Sequence ADR 0042).
 
+In Production on 2026-11-28 (TAU 3.0.7, session `d8bb353d-4d28-4288-9d21-24a6e8536453`) one A2A
+Message formed one trace of 99 Agent lines:
+
+- the A2A request, the run and the turn;
+- three model calls and two tool calls, each its own span under the turn;
+- the platform waking the API, inside the first tool call's span.
+
+The `tools/call` that ran `alpaca_project_state` carried the trace to the API: the API's gateway
+span named that tool call as its parent, and the API's request and its Markets calls followed.
+
+What does not carry the trace is TAU's MCP connection setup. A tool call opens a new connection,
+and its own requests (`initialize`, the `initialized` notification and `tools/list`) carry no
+context, by TAU's design ("the connection's own requests carry none", `ms_tau_sdk.backend.mcp`).
+So the API logs them as traces of their own, and `alpaca__list_tools`, which only lists, shows no
+API line in the Agent's trace. That is TAU's to change, not this application's.
+
 ## Operational Boundaries
 
 - The Organization Environment is derived from the deployed CodeRepositoryBranch and is never a
