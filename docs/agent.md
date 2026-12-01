@@ -374,8 +374,8 @@ connection before relying on it.
 
 ## Current local compatibility review
 
-On 2026-11-29 the installed and locked versions are Main Sequence **9.0.47**, TAU **3.0.7**,
-MetaTables (`mainsequence-metatable`) **0.1.90** and ms-markets **6.4.2**. The entries below
+On 2026-12-01 the installed and locked versions are Main Sequence **9.0.49**, TAU **3.0.8**,
+MetaTables (`mainsequence-metatable`) **0.1.92** and ms-markets **6.4.3**. The entries below
 record how each range got there.
 
 - Since 2026-10-15 the platform's caller assertions carry only the caller's identity (`sub` and
@@ -527,9 +527,31 @@ record how each range got there.
   - it requires MetaTables 0.1.89, for the stopped-run fix above;
   - its producer-boundary skill repeats the same "give the MetaTables API `reader`" step, which
     MetaTables#179 covers too.
+- On 2026-12-01 the ranges moved to `ms-markets>=6.4.3`, Main Sequence `>=9.0.49`, MetaTables
+  `>=0.1.92` and TAU `>=3.0.8,<4`. ms-markets 6.4.3 changes no code; it requires the other two
+  and withdraws 6.4.2's "give the MetaTables API `reader`" step:
+  - **Run logs (MetaTables 0.1.91).** The MetaTables API no longer reads a hosted run's logs. It
+    names the run's Job run, and the reader takes the lines from the platform with its own
+    access: the Admin as the signed-in person, a Python client with its own session. No
+    application gives MetaTables any policy, which closes MetaTables#179 and
+    [issue #57](https://github.com/mainsequence-projects/alpaca-connectors/issues/57). A person
+    without `viewer` on the run's Job or `reader` on this branch gets `access_required`.
+  - **Stopped runs (MetaTables 0.1.92).** A run waiting for an update ends the holder whose Job
+    run is over, as failed with `process_stopped`, instead of waiting 30 minutes. It sees a
+    holder of its own Job with nothing declared. To see a holder of another Job of this
+    repository it needs `viewer` on that Job. Two Jobs here run the same updater: a
+    `portfolios` bars configuration runs its account's `AccountStockBars` in
+    `alpaca-bars-update`, and `alpaca-portfolio`'s graph runs it too. They are declared in
+    different workflow files, and `access.resources` names only resources of its own file, so
+    neither declares `viewer` on the other: a holder in the other Job is waited for as before.
+    Cancelling a node-Job orchestrator now stops the node Job runs it started.
+  - **Main Sequence 9.0.48 and 9.0.49** add the `own_workload` access source and
+    `JobRun.abort()`, and fix `JobRun.job_run_status()`. This application calls none of them.
+  - **TAU 3.0.8** lets a local Agent start without `TAU_LOCAL_PROVIDER` and `TAU_LOCAL_MODEL`.
+    Hosted Agents are unaffected.
 
-`pyproject.toml` keeps non-exact compatibility ranges (`mainsequence[mcp]>=9.0.47,<10`,
-`mainsequence-metatable>=0.1.90,<0.2`, `ms-tau-sdk>=3.0.7,<4`, and `ms-markets>=6.4.2` with no
+`pyproject.toml` keeps non-exact compatibility ranges (`mainsequence[mcp]>=9.0.49,<10`,
+`mainsequence-metatable>=0.1.92,<0.2`, `ms-tau-sdk>=3.0.8,<4`, and `ms-markets>=6.4.3` with no
 upper bound since [ADR 0031](adrs/0031_markets_series_are_published_not_shared.md)), while
 `uv.lock` and the exported `requirements.txt` record the resolution. On 2026-10-14 Main Sequence
 had moved from 9.0.23 to 9.0.24, which stopped scaffolding `AGENTS.md` and ships its guidance in
@@ -573,7 +595,7 @@ ms-markets 2.2.10 bundle was left unchanged. The `ms_tau_sdk` bundle was synced 
 2.0.26 on 2026-10-25. On 2026-11-27 every bundle was refreshed again: Main Sequence 9.0.43,
 TAU 3.0.5 (`ms-tau skills sync`), MetaTables 0.1.87, ms-markets 6.3.1 and the platform skills.
 On 2026-11-28 the Main Sequence 9.0.47, TAU 3.0.7 and MetaTables 0.1.88 bundles were refreshed,
-then the ms-markets bundle from 6.4.1 and the platform skills, which had not changed. On 2026-11-29 the MetaTables bundle was refreshed from 0.1.90 and the ms-markets bundle from 6.4.2. Each bundle's `PINNED_FROM.txt` records its matching version. The
+then the ms-markets bundle from 6.4.1 and the platform skills, which had not changed. On 2026-11-29 the MetaTables bundle was refreshed from 0.1.90 and the ms-markets bundle from 6.4.2. On 2026-12-01 every bundle was refreshed: Main Sequence 9.0.49, TAU 3.0.8, MetaTables 0.1.92, ms-markets 6.4.3 and the platform skills, which had not changed. Each bundle's `PINNED_FROM.txt` records its matching version. The
 repository-owned business skills remain single-copy. On 2026-10-14 `AGENTS.md` lost the retired SDK
 block and was cut to its developer rules, the operator manual moved to the
 [operator guide](operations/operator-guide.md), and `.tau/SYSTEM.md` became the runtime prompt.
