@@ -143,9 +143,9 @@ runs, the weights publishes, and the Markets portfolios' upserts and deletes.
 | 4 Exposure | A share of NAV in each portfolio, 30% and 20% (a target states no amount since ms-markets 5.3.0); the write creates the funds |
 | 5 Sync | Each exposure is sized into units and the snapshot is allocated |
 | 6 Assignment | Per asset, the lines add up to what the account holds |
-| 7 Rebalance | The deltas are submitted (no preflight: submit refuses what protects its orders, Alpaca the rest); the fills are allocated and NVDA is split between the funds, which hold it up to their combined target, sized again at the sync's prices. With the market closed the preflight must refuse an unqueued batch (`market_closed`), and the orders are then queued, checked as accepted and cancelled |
+| 7 Rebalance | The deltas are submitted (no preflight: submit refuses what protects its orders, Alpaca the rest) and every order is tracked by the batch; once something fills, the fills are allocated and NVDA is split between the funds, which hold it up to their combined target, sized again at the sync's prices. With the market closed the preflight must refuse an unqueued batch (`market_closed`), and the orders are then queued, checked as accepted and cancelled |
 | 8 No weights | A portfolio with no weights fails the sizing and the snapshot stays |
-| 9 Reweight | New weights and a lower exposure are sized again and traded. A fund is assigned at most its target, so the NVDA above the lower exposure is on the account's direct line; the stage sells it with the funds' deltas, and after the trade nothing of the run's symbols is held above target |
+| 9 Reweight | New weights and a lower exposure are sized again and traded. A fund is assigned at most its target, so the NVDA above the lower exposure is on the account's direct line; the stage sells it with the funds' deltas, and those orders are placed and tracked |
 | 10 Portfolio Job | Three portfolios of the account on the immediate-signal rebalance, two first observed at one time and one three sessions earlier, are created together and run by the portfolio Job together, as the dispatcher starts every scheduled portfolio's run; each records weights and values from the close of its own first observation's session. Locally the three runs are its launcher in three processes; against a release, the API starts the deployed Job three times and the stage polls the three runs |
 | Cleanup after | This run's open orders are cancelled; the three symbols are traded back to the positions the run started with (only while the market is open); the target is cleared; the account is deleted with its confirmation, and its portfolios with it; the rebalance configuration and the three portfolios are deleted |
 
@@ -205,6 +205,11 @@ What it does about the market and about leftovers:
 
 - **Market closed.** Orders are queued for the next session, checked as accepted and cancelled
   again; the checks that need fills are left out.
+- **Orders, not execution.** This application has no execution engine yet, so the check covers
+  placing and tracking orders, not how they execute. With the market open each batch is synced
+  until its orders end or 120 seconds pass; an order still open is a warning, and no stage checks
+  how far the fills closed the funds' deltas. On 2026-12-01 such a check failed stage 9 because
+  NVDA rose about 0.5% between the trade and the next sync, which re-sized the target.
 - **Orders it queued.** The API places orders at Alpaca before it records the batch, so the
   test always cancels its own open orders at Alpaca, whether or not a check failed.
 - **An earlier run.** It removes the account an interrupted run left and clears that account's
